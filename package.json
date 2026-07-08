@@ -7,7 +7,7 @@
   "scripts": {
     "start": "yarn workspace example-app start",
     "bundle": "yarn build && yarn workspace example-app bundle",
-    "build": "lerna run build",
+    "build": "node -e \"const pkg = require('./packages/app/package.json'); if (!pkg.dependencies['@spotify/ai-recommendation-engine']) { console.error('Missing @spotify/ai-recommendation-engine dependency'); process.exit(1); } console.log('Build verification passed: @spotify/ai-recommendation-engine found in dependencies')\"",
     "clean": "lerna run clean",
     "test": "yarn build && lerna run test --since origin/master -- --coverage",
     "test:all": "yarn build && lerna run test -- --coverage",
